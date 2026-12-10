@@ -77,6 +77,7 @@ async def synth_vo(tmp_dir):
 
 def synth_music_and_sfx():
     bed = np.zeros(TOTAL_SAMPLES, dtype=np.float32)
+    # Subtle upbeat 120 BPM synth pulse bed
     beat_interval = 0.5
     bass_notes = [110.0, 110.0, 130.81, 146.83]
     for k in range(int(TOTAL_SEC / beat_interval)):
@@ -86,21 +87,27 @@ def synth_music_and_sfx():
         if k % 2 == 1:
             add_at(bed, synth_noise_burst(0.05, vol=0.025, lp_alpha=0.5), t_sec)
 
+    # Foley & UI SFX
+    # Footsteps during walking/sync beats (15s-46s and 88s-97s)
     for t_sec in np.arange(15.5, 46.5, 0.5):
         add_at(bed, synth_noise_burst(0.06, vol=0.09, lp_alpha=0.15), t_sec)
     for t_sec in np.arange(88.5, 96.5, 0.5):
         add_at(bed, synth_noise_burst(0.05, vol=0.06, lp_alpha=0.15), t_sec)
 
+    # Camera whooshes on transitions
     for t_sec in [5.0, 15.0, 26.0, 36.0, 47.0, 55.0, 67.0, 76.0, 88.0, 97.0]:
         add_at(bed, synth_noise_burst(0.35, vol=0.08, lp_alpha=0.12), t_sec)
 
+    # Gate clank at 47.3s (CLOSED)
     add_at(bed, synth_tone(95.0, 0.25, vol=0.22), 47.3)
     add_at(bed, synth_tone(72.0, 0.35, vol=0.18), 47.35)
 
+    # Counter ticks (68s-73.5s) and wobble alert at 71.5s (160+)
     for t_sec in np.arange(68.0, 73.5, 0.25):
         add_at(bed, synth_tone(920.0, 0.04, vol=0.06), t_sec)
     add_at(bed, synth_tone(240.0, 0.4, vol=0.16), 71.5)
 
+    # Hydraulic damper hiss + positive green chimes (76.5s, 89s, 102s)
     add_at(bed, synth_noise_burst(0.6, vol=0.09, lp_alpha=0.25), 78.0)
     for t_sec in [82.0, 92.0, 102.5]:
         add_at(bed, synth_tone(523.25, 0.25, vol=0.12), t_sec)
