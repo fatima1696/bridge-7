@@ -34,7 +34,7 @@ jobs:
       - name: Install Node dependencies
         run: npm install
 
-      -- name: Render 3D 9:16 video (30 fps, WebGL swangle)
+      - name: Render 3D 9:16 video (30 fps, WebGL swangle)
         run: npm run build
 
       - name: Ensure output is at least 100 MB
