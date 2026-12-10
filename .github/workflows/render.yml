@@ -34,8 +34,8 @@ jobs:
       - name: Install Node dependencies
         run: npm install
 
-      - name: Render 3D 9:16 video (30 fps, WebGL swangle)
-        run: npx remotion render src/index.ts MillenniumBridge out/millennium-bridge.mp4 --gl=swangle --video-bitrate=10M
+      -- name: Render 3D 9:16 video (30 fps, WebGL swangle)
+        run: npm run build
 
       - name: Ensure output is at least 100 MB
         run: |
