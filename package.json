@@ -1,0 +1,23 @@
+{
+  "name": "millennium-bridge-explainer",
+  "version": "1.0.0",
+  "description": "True 3D cel-shaded 9:16 explainer video for London's Millennium Bridge",
+  "scripts": {
+    "start": "npx remotion studio src/index.ts",
+    "build": "npx remotion render src/index.ts MillenniumBridge out/millennium-bridge.mp4 --gl=swangle --video-bitrate=10M",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "remotion": "^4.0.234",
+    "three": "^0.169.0"
+  },
+  "devDependencies": {
+    "@remotion/cli": "^4.0.234",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "@types/three": "^0.169.0",
+    "typescript": "^5.4.5"
+  }
+}

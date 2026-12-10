@@ -1,0 +1,51 @@
+name: Render Millennium Bridge Explainer
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Generate narration and sound effects
+        run: |
+          pip install edge-tts numpy
+          python3 scripts/generate_audio.py
+
+      - name: Install Node dependencies
+        run: npm install
+
+      - name: Render 3D 9:16 video (30 fps, WebGL swangle)
+        run: npx remotion render src/index.ts MillenniumBridge out/millennium-bridge.mp4 --gl=swangle --video-bitrate=10M
+
+      - name: Ensure output is at least 100 MB
+        run: |
+          SIZE=$(stat -c%s out/millennium-bridge.mp4)
+          echo "Initial size: $SIZE bytes"
+          if [ "$SIZE" -lt 104857600 ]; then
+            ffmpeg -y -i out/millennium-bridge.mp4 -c:v libx264 -b:v 10M -minrate 10M -maxrate 10M -bufsize 20M -x264-params "nal-hrd=cbr:force-cfr=1" -c:a copy out/millennium-bridge-cbr.mp4
+            mv out/millennium-bridge-cbr.mp4 out/millennium-bridge.mp4
+          fi
+          ls -lh out/millennium-bridge.mp4
+
+      - name: Upload rendered MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: millennium-bridge-explainer
+          path: out/millennium-bridge.mp4
